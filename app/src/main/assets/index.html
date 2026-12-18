@@ -1,0 +1,3170 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>DATA PARCEL &amp; SERAH TERIMA PARCEL</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #e8e8e8;
+    --surface-2: #f5f5f5;
+    --card: #ffffff;
+    --text: #111111;
+    --muted: #555555;
+    --border: #000000;
+    --subtle-border: #cccccc;
+    --btn-bg: #e096f8;
+    --btn-bg-active: #cc72ec;
+    --btn-text: #fff200;
+    --accent: #b026d4;
+    --accent-soft: #f5e6fb;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warn: #d97706;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --modal-overlay: rgba(0, 0, 0, 0.55);
+  }
+
+  html[data-theme="dark"] {
+    --bg: #111318;
+    --surface: #232732;
+    --surface-2: #1b1f28;
+    --card: #191d26;
+    --text: #f3f4f6;
+    --muted: #a1a8b8;
+    --border: #e5e7eb;
+    --subtle-border: #374151;
+    --btn-bg: #b953dc;
+    --btn-bg-active: #9e3bc2;
+    --btn-text: #fff200;
+    --accent: #d97df8;
+    --accent-soft: #2e1d36;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    --modal-overlay: rgba(0, 0, 0, 0.72);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 12px 14px 36px;
+    position: relative;
+  }
+
+  /* Header & Menu Button */
+  .top-bar {
+    position: relative;
+    padding: 6px 0 8px;
+    text-align: center;
+  }
+
+  .menu-btn {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--subtle-border);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .menu-btn:active {
+    transform: scale(0.96);
+  }
+
+  .main-title {
+    margin: 2px 58px 4px;
+    font-size: 22px;
+    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: 0.2px;
+    color: var(--text);
+  }
+
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--subtle-border);
+    color: var(--muted);
+    margin-top: 4px;
+    cursor: pointer;
+  }
+
+  .sync-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #9ca3af;
+    flex-shrink: 0;
+  }
+
+  .sync-dot.online { background: var(--success); }
+  .sync-dot.offline { background: var(--danger); }
+  .sync-dot.pending { background: var(--warn); }
+
+  /* Grid Matching Mockup */
+  .section-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 10px 12px;
+    margin-top: 10px;
+    align-items: start;
+  }
+
+  .field-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: var(--text);
+  }
+
+  .field-count {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  .mock-input,
+  .mock-select {
+    width: 100%;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 9px 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .mock-input:focus,
+  .mock-select:focus {
+    border-color: var(--accent);
+  }
+
+  .mock-input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .stack-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .awb-row {
+    display: flex;
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .awb-tools {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+  }
+
+  .tool-chip {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--subtle-border);
+    border-radius: 7px;
+    padding: 6px 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .tool-chip:active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  .tool-chip.add-btn {
+    flex: 0 0 34px;
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-size: 15px;
+    padding: 0;
+  }
+
+  /* Data AWB preview box */
+  .data-box {
+    background: var(--surface);
+    border-radius: 6px;
+    min-height: 118px;
+    max-height: 165px;
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid transparent;
+  }
+
+  .data-box-empty {
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+    padding: 26px 8px;
+    line-height: 1.4;
+  }
+
+  .awb-item {
+    background: var(--card);
+    border: 1px solid var(--subtle-border);
+    border-radius: 6px;
+    padding: 5px 7px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .awb-item:last-child { margin-bottom: 0; }
+
+  .awb-item-main {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .awb-item-no {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+    word-break: break-all;
+  }
+
+  .awb-item-meta {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+
+  .awb-del {
+    background: transparent;
+    border: none;
+    color: var(--danger);
+    font-size: 16px;
+    font-weight: 900;
+    padding: 0 3px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  /* Signature Box */
+  .ttd-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .ttd-box {
+    position: relative;
+    background: #ececec;
+    border-radius: 6px;
+    height: 118px;
+    border: 1.5px dashed #9ca3af;
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  .ttd-box.has-ink {
+    border-style: solid;
+    border-color: var(--accent);
+    background: #ffffff;
+  }
+
+  .ttd-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  .ttd-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    font-size: 11.5px;
+    color: #6b7280;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
+  .ttd-actions {
+    display: flex;
+    gap: 5px;
+  }
+
+  .ttd-btn {
+    flex: 1;
+    border: 1px solid var(--subtle-border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 6px 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ttd-btn.confirm {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .sig-status-row {
+    display: flex;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .sig-mini-pill {
+    flex: 1;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 5px;
+    border-radius: 5px;
+    text-align: center;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--subtle-border);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sig-mini-pill.done {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+  }
+
+  /* Mockup Primary Action Buttons ("Inpute" / "Buat") */
+  .action-btn-wrap {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mock-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 2px rgba(70, 0, 90, 0.55);
+    box-shadow: 0 2px 6px rgba(176, 38, 212, 0.25);
+    cursor: pointer;
+  }
+
+  .mock-btn:active {
+    background: var(--btn-bg-active);
+    transform: translateY(1px);
+  }
+
+  .mock-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .divider-bar {
+    height: 4px;
+    background: var(--border);
+    margin: 18px 0 14px;
+    border-radius: 2px;
+  }
+
+  /* Big Black-Bordered Output Box (Form Serah Terima) */
+  .output-frame {
+    margin-top: 14px;
+    border: 3px solid var(--border);
+    background: #ffffff;
+    color: #111111;
+    min-height: 280px;
+    padding: 12px;
+    border-radius: 2px;
+  }
+
+  .output-empty {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #6b7280;
+    font-size: 12.5px;
+    padding: 16px;
+    line-height: 1.5;
+  }
+
+  .st-card-header {
+    text-align: center;
+    border-bottom: 2px solid #111;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+
+  .st-card-title {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    color: #111;
+  }
+
+  .st-card-meta {
+    font-size: 11px;
+    color: #374151;
+    margin-top: 3px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .st-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin-bottom: 10px;
+  }
+
+  .st-table th,
+  .st-table td {
+    border: 1px solid #111;
+    padding: 5px 6px;
+    text-align: left;
+    color: #111;
+    vertical-align: top;
+  }
+
+  .st-table th {
+    background: #cfe2f3;
+    font-weight: 800;
+  }
+
+  .st-total-line {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-align: right;
+    margin-bottom: 10px;
+    color: #111;
+  }
+
+  .st-sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .st-sig-col {
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+    background: #fafafa;
+  }
+
+  .st-sig-role {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 4px;
+  }
+
+  .st-sig-img-wrap {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-bottom: 1px solid #9ca3af;
+    margin-bottom: 4px;
+  }
+
+  .st-sig-img-wrap img {
+    max-width: 100%;
+    max-height: 64px;
+    object-fit: contain;
+  }
+
+  .st-sig-placeholder {
+    font-size: 10px;
+    color: #9ca3af;
+    font-style: italic;
+  }
+
+  .st-sig-name {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #111;
+    min-height: 16px;
+  }
+
+  .output-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .out-btn {
+    flex: 1;
+    padding: 9px 6px;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 8px;
+    border: 1px solid var(--subtle-border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .out-btn.wa {
+    background: #16a34a;
+    color: #fff;
+    border-color: #16a34a;
+  }
+
+  .out-btn.save {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Drawer / Menu Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--modal-overlay);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 14px;
+    border: 1px solid var(--subtle-border);
+    box-shadow: var(--shadow);
+    padding: 16px;
+  }
+
+  .modal-card.full-drawer {
+    max-width: 480px;
+    height: 88vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid var(--subtle-border);
+  }
+
+  .drawer-title {
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  .close-btn {
+    border: none;
+    background: var(--surface);
+    color: var(--text);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .drawer-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--subtle-border);
+    background: var(--surface-2);
+  }
+
+  .dtab {
+    border: 1px solid var(--subtle-border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 4px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .dtab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+  }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .setting-group {
+    background: var(--surface-2);
+    border: 1px solid var(--subtle-border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .setting-group h4 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .setting-note {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.45;
+    margin: 0 0 8px;
+  }
+
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .opt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--subtle-border);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .opt-chip button {
+    border: none;
+    background: transparent;
+    color: var(--danger);
+    font-weight: 900;
+    font-size: 14px;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .inline-add {
+    display: flex;
+    gap: 6px;
+  }
+
+  .btn-sm {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-sm.outline {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--subtle-border);
+  }
+
+  .btn-sm.danger {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .theme-card {
+    border: 2px solid var(--subtle-border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .theme-card.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* History items */
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .fpill {
+    flex: 1;
+    border: 1px solid var(--subtle-border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .fpill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .hist-item {
+    background: var(--surface-2);
+    border: 1px solid var(--subtle-border);
+    border-radius: 9px;
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+
+  .hist-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .badge-type {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .badge-type.st {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+
+  .badge-sync {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--success);
+  }
+
+  .badge-sync.queue {
+    color: var(--warn);
+  }
+
+  .hist-body {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  /* Crop Modal */
+  .crop-stage {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    touch-action: none;
+    margin: 10px 0;
+  }
+
+  #cropCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+
+  .ocr-candidates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .cand-chip {
+    border: 1.5px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Role buttons */
+  .role-choice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .role-btn {
+    padding: 16px 10px;
+    border-radius: 12px;
+    border: 2px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .role-btn small {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--success);
+    margin-top: 4px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%) translateY(20px);
+    background: #1f2937;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 999;
+    max-width: 90vw;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .toast.success { background: #15803d; }
+  .toast.error { background: #b91c1c; }
+  .toast.warn { background: #b45309; }
+
+  .code-preview {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 10px;
+    border-radius: 8px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 10.5px;
+    max-height: 150px;
+    overflow: auto;
+    white-space: pre;
+    margin: 8px 0;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Header -->
+  <div class="top-bar">
+    <button class="menu-btn" id="openMenuBtn" aria-label="Buka Menu">☰ Menu</button>
+    <h1 class="main-title">DATA PARCEL<br>&amp;<br>SERAH TERIMA PARCEL</h1>
+    <div class="sync-pill" id="syncPill" title="Ketuk untuk sinkronisasi">
+      <span class="sync-dot" id="syncDot"></span>
+      <span id="syncText">Cek koneksi...</span>
+    </div>
+  </div>
+
+  <!-- BAGIAN ATAS: INPUT DATA PARCEL -->
+  <div class="section-grid">
+    <!-- Kolom Kiri Atas -->
+    <div>
+      <div class="field-label"><span>JENIS DATA :</span></div>
+      <select class="mock-select" id="topJenisData"></select>
+
+      <div class="field-label" style="margin-top:10px;"><span>KET :</span></div>
+      <div class="stack-inputs">
+        <select class="mock-select" id="topKet1"></select>
+        <input class="mock-input" id="topKet2" type="text" placeholder="Ket. lainnya..." disabled />
+      </div>
+
+      <div class="action-btn-wrap">
+        <button class="mock-btn" id="btnInpute">Inpute</button>
+      </div>
+    </div>
+
+    <!-- Kolom Kanan Atas -->
+    <div>
+      <div class="field-label"><span>AWB :</span></div>
+      <div class="awb-row">
+        <input class="mock-input" id="topAwb" type="text" inputmode="text" placeholder="Scan / Ketik AWB" autocomplete="off" />
+      </div>
+      <div class="awb-tools">
+        <button class="tool-chip" onclick="triggerScan('top')">📷 Scan</button>
+        <button class="tool-chip" onclick="openPhotoSource('top')">🖼️ Foto</button>
+        <button class="tool-chip add-btn" onclick="addTopAwbFromInput()" title="Tambah ke Data AWB">+</button>
+      </div>
+
+      <div class="field-label" style="margin-top:10px;">
+        <span>Data awb :</span>
+        <span class="field-count" id="topCount">0</span>
+      </div>
+      <div class="data-box" id="topDataBox">
+        <div class="data-box-empty">AWB otomatis tampil di sini setelah diisi / discan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Garis Pembatas -->
+  <div class="divider-bar"></div>
+
+  <!-- BAGIAN BAWAH: SERAH TERIMA PARCEL -->
+  <div class="section-grid">
+    <!-- Row 1 Left: AWB -->
+    <div>
+      <div class="field-label"><span>AWB :</span></div>
+      <input class="mock-input" id="botAwb" type="text" inputmode="text" placeholder="Scan / Ketik AWB" autocomplete="off" />
+      <div class="awb-tools">
+        <button class="tool-chip" onclick="triggerScan('bot')">📷 Scan</button>
+        <button class="tool-chip" onclick="openPhotoSource('bot')">🖼️ Foto</button>
+      </div>
+    </div>
+
+    <!-- Row 1 Right: KET -->
+    <div>
+      <div class="field-label"><span>KET :</span></div>
+      <div class="awb-row">
+        <select class="mock-select" id="botKet"></select>
+        <button class="tool-chip add-btn" onclick="confirmBotAwb()" title="Konfirmasi & Tambah">✓</button>
+      </div>
+      <input class="mock-input" id="botKetOther" type="text" placeholder="Ket. lainnya..." style="display:none; margin-top:6px;" />
+    </div>
+
+    <!-- Row 2 Left: Data awb -->
+    <div>
+      <div class="field-label">
+        <span>Data awb :</span>
+        <span class="field-count" id="botCount">0</span>
+      </div>
+      <div class="data-box" id="botDataBox">
+        <div class="data-box-empty">Pilih &amp; konfirmasi KET agar AWB masuk ke sini</div>
+      </div>
+    </div>
+
+    <!-- Row 2 Right: TTD Serah Terima -->
+    <div class="ttd-wrap">
+      <div class="field-label"><span>TTD Serah Terima</span></div>
+      <div class="ttd-box" id="ttdBox">
+        <canvas class="ttd-canvas" id="ttdCanvas"></canvas>
+        <div class="ttd-hint" id="ttdHint">Tanda tangan di sini</div>
+      </div>
+      <div class="ttd-actions">
+        <button class="ttd-btn" onclick="clearTtdCanvas()">Hapus</button>
+        <button class="ttd-btn confirm" onclick="finishTtdStroke()">Selesai TTD</button>
+      </div>
+      <div class="sig-status-row">
+        <div class="sig-mini-pill" id="picStatusPill">PIC: -</div>
+        <div class="sig-mini-pill" id="riderStatusPill">Rider: -</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tombol Buat -->
+  <div class="action-btn-wrap">
+    <button class="mock-btn" id="btnBuat">Buat</button>
+    <span style="font-size:11px; color:var(--muted);" id="stDraftHint">Lengkapi AWB &amp; TTD PIC / Rider</span>
+  </div>
+
+  <!-- Kotak Besar Form Serah Terima -->
+  <div class="output-frame" id="outputFrame">
+    <div class="output-empty" id="outputEmpty">
+      <strong>Preview Form Serah Terima</strong><br/>
+      TTD &amp; Nama PIC Staging / Rider akan tampil otomatis di sini,<br/>
+      dan form lengkap terbentuk saat tombol <b>Buat</b> ditekan.
+    </div>
+    <div id="outputCard" style="display:none;">
+      <div class="st-card-header">
+        <div class="st-card-title">FORM SERAH TERIMA PARCEL</div>
+        <div class="st-card-meta">
+          <span id="outFormNo">No: DRAFT</span>
+          <span id="outDate">-</span>
+        </div>
+      </div>
+      <table class="st-table">
+        <thead>
+          <tr>
+            <th style="width:28px; text-align:center;">No</th>
+            <th>Nomor AWB</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody id="outTableBody"></tbody>
+      </table>
+      <div class="st-total-line" id="outTotal">Total Parcel: 0</div>
+      <div class="st-sig-grid">
+        <div class="st-sig-col">
+          <div class="st-sig-role">PIC Staging</div>
+          <div class="st-sig-img-wrap" id="outPicSigWrap">
+            <span class="st-sig-placeholder">Belum TTD</span>
+          </div>
+          <div class="st-sig-name" id="outPicName">( ................ )</div>
+        </div>
+        <div class="st-sig-col">
+          <div class="st-sig-role">Rider</div>
+          <div class="st-sig-img-wrap" id="outRiderSigWrap">
+            <span class="st-sig-placeholder">Belum TTD</span>
+          </div>
+          <div class="st-sig-name" id="outRiderName">( ................ )</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="output-actions" id="outputActions" style="display:none;">
+    <button class="out-btn save" onclick="exportHandoverPng(false)">💾 Simpan PNG</button>
+    <button class="out-btn wa" onclick="exportHandoverPng(true)">📤 Kirim WA</button>
+    <button class="out-btn" onclick="resetBottomForm()">↻ Baru</button>
+  </div>
+</div>
+
+<!-- MODAL: MENU (DATA IN / HISTORY / SETTING) -->
+<div class="modal-backdrop" id="menuModal">
+  <div class="modal-card full-drawer">
+    <div class="drawer-head">
+      <div class="drawer-title">Menu Aplikasi</div>
+      <button class="close-btn" onclick="closeModal('menuModal')">×</button>
+    </div>
+    <div class="drawer-tabs">
+      <button class="dtab active" data-tab="tabDataIn" onclick="switchTab(this)">DATA IN</button>
+      <button class="dtab" data-tab="tabHistory" onclick="switchTab(this)">HISTORY</button>
+      <button class="dtab" data-tab="tabSetting" onclick="switchTab(this)">SETTING</button>
+    </div>
+    <div class="drawer-body">
+      <!-- TAB: DATA IN -->
+      <div class="tab-pane active" id="tabDataIn">
+        <div class="setting-group">
+          <h4>Pilihan JENIS DATA (Bagian Atas — 2 Pilihan)</h4>
+          <p class="setting-note">Masukkan tepat 2 pilihan jenis data yang akan tampil di dropdown atas.</p>
+          <div class="stack-inputs">
+            <input class="mock-input" id="cfgJenis1" type="text" placeholder="Pilihan 1" />
+            <input class="mock-input" id="cfgJenis2" type="text" placeholder="Pilihan 2" />
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h4>Pilihan KET Bagian Atas (DATA PARCEL)</h4>
+          <p class="setting-note">Opsi <b>"Lainnya"</b> selalu otomatis membuka kolom KET ke-2 untuk input manual.</p>
+          <div class="chip-list" id="cfgKetAtasList"></div>
+          <div class="inline-add">
+            <input class="mock-input" id="addKetAtasInput" type="text" placeholder="Tambah keterangan..." />
+            <button class="btn-sm" onclick="addOption('ketAtas', 'addKetAtasInput')">Tambah</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h4>Pilihan KET Bagian Bawah (SERAH TERIMA)</h4>
+          <div class="chip-list" id="cfgKetBawahList"></div>
+          <div class="inline-add">
+            <input class="mock-input" id="addKetBawahInput" type="text" placeholder="Tambah keterangan..." />
+            <button class="btn-sm" onclick="addOption('ketBawah', 'addKetBawahInput')">Tambah</button>
+          </div>
+        </div>
+
+        <button class="btn-sm" style="width:100%; padding:11px;" onclick="saveDataInSettings()">Simpan &amp; Sinkronkan DATA IN</button>
+      </div>
+
+      <!-- TAB: HISTORY -->
+      <div class="tab-pane" id="tabHistory">
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <input class="mock-input" id="histSearch" type="text" placeholder="Cari AWB / KET / PIC / Rider..." oninput="renderHistory()" />
+          <button class="btn-sm" onclick="pullFromSpreadsheet()">↻ Tarik</button>
+        </div>
+        <div class="filter-pills">
+          <button class="fpill active" data-filter="all" onclick="setHistFilter(this)">Semua</button>
+          <button class="fpill" data-filter="parcel" onclick="setHistFilter(this)">Data Parcel</button>
+          <button class="fpill" data-filter="st" onclick="setHistFilter(this)">Serah Terima</button>
+        </div>
+        <div id="queueBanner" style="display:none; margin-bottom:8px;" class="setting-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span style="font-size:12px; font-weight:700;" id="queueBannerText">Antrean offline: 0</span>
+            <button class="btn-sm" onclick="flushQueue()">Kirim Ulang</button>
+          </div>
+        </div>
+        <div id="historyList"></div>
+      </div>
+
+      <!-- TAB: SETTING -->
+      <div class="tab-pane" id="tabSetting">
+        <div class="setting-group">
+          <h4>Tampilan (Tema)</h4>
+          <div class="theme-grid">
+            <button class="theme-card" id="themeLightBtn" onclick="setTheme('light')">☀️ Mode Terang</button>
+            <button class="theme-card" id="themeDarkBtn" onclick="setTheme('dark')">🌙 Mode Gelap</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h4>Sinkronisasi Online Google Spreadsheet</h4>
+          <p class="setting-note">
+            Spreadsheet terhubung:<br/>
+            <a href="#" onclick="openSheetLink(event)" style="color:var(--accent); font-weight:700; word-break:break-all;">
+              docs.google.com/spreadsheets/d/18W0CdSGQM4DI40NzHPZH6Y6WzLznDb-cN7J5MJRG1dc
+            </a>
+          </p>
+          <label class="field-label" style="font-size:12px;">URL Web App Google Apps Script (.../exec)</label>
+          <input class="mock-input" id="cfgScriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <button class="btn-sm" style="flex:1;" onclick="saveScriptUrl()">Simpan URL</button>
+            <button class="btn-sm outline" style="flex:1;" onclick="testSheetConnection()">Tes Koneksi</button>
+          </div>
+          <div id="connTestMsg" style="font-size:11.5px; margin-top:8px; color:var(--muted); line-height:1.4;"></div>
+        </div>
+
+        <div class="setting-group">
+          <h4>Kode Apps Script (Code.gs)</h4>
+          <p class="setting-note">
+            1. Buka Spreadsheet → <b>Ekstensi → Apps Script</b>.<br/>
+            2. Tempel kode di bawah lalu klik <b>Simpan</b>.<br/>
+            3. Klik <b>Terapkan → Deployment baru → Aplikasi Web</b>.<br/>
+            4. Pilih akses: <b>Siapa saja (Anyone)</b>, lalu salin URL <code>.../exec</code> ke kolom di atas.
+          </p>
+          <div class="code-preview" id="codePreviewBox"></div>
+          <button class="btn-sm" style="width:100%;" onclick="copyAppsScript()">📋 Salin Code.gs</button>
+        </div>
+
+        <div class="setting-group">
+          <h4>Pilihan Jenis Data &amp; Keterangan</h4>
+          <p class="setting-note">Atur 2 opsi <b>JENIS DATA</b> serta daftar <b>KET</b> atas &amp; bawah di tab <b>DATA IN</b>.</p>
+          <button class="btn-sm outline" onclick="switchTab(document.querySelector('[data-tab=tabDataIn]'))">Buka Menu DATA IN</button>
+        </div>
+
+        <div style="text-align:center; font-size:11px; color:var(--muted); margin-top:8px;">
+          Data Parcel &amp; Serah Terima v1.0.0 Android • Online Sync
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SUMBER FOTO (Kamera / Galeri) -->
+<div class="modal-backdrop" id="photoSourceModal">
+  <div class="modal-card" style="max-width:340px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong style="font-size:15px;">Foto ke Angka AWB (OCR)</strong>
+      <button class="close-btn" onclick="closeModal('photoSourceModal')">×</button>
+    </div>
+    <p class="setting-note">Ambil foto resi / label AWB atau pilih dari galeri, lalu potong (crop) bagian angkanya.</p>
+    <div class="role-choice-grid">
+      <button class="role-btn" onclick="pickPhoto('camera')">📸<br/>Kamera</button>
+      <button class="role-btn" onclick="pickPhoto('gallery')">🖼️<br/>Galeri</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CROP FOTO & OCR -->
+<div class="modal-backdrop" id="cropModal">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong style="font-size:15px;">Crop Area Angka AWB</strong>
+      <button class="close-btn" onclick="closeModal('cropModal')">×</button>
+    </div>
+    <p class="setting-note" style="margin-top:4px;">Geser kotak ungu atau tarik sudutnya tepat di atas angka AWB.</p>
+    <div class="crop-stage" id="cropStage">
+      <canvas id="cropCanvas"></canvas>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn-sm outline" style="flex:1;" onclick="resetCropBox()">Reset Kotak</button>
+      <button class="btn-sm" style="flex:1.4;" id="runOcrBtn" onclick="runCropOcr()">🔍 Konversi ke Angka</button>
+    </div>
+    <div id="ocrResultWrap" style="display:none; margin-top:10px;">
+      <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Hasil Angka Terdeteksi (ketuk untuk pilih):</div>
+      <div class="ocr-candidates" id="ocrCandidates"></div>
+      <div class="inline-add" style="margin-top:8px;">
+        <input class="mock-input" id="ocrEditInput" type="text" placeholder="Hasil angka AWB" />
+        <button class="btn-sm" onclick="applyOcrValue()">Pakai</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PILIH PERAN TTD (PIC Staging / Rider) -->
+<div class="modal-backdrop" id="roleModal">
+  <div class="modal-card" style="max-width:350px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong style="font-size:15px;">Pilih Pemilik Tanda Tangan</strong>
+      <button class="close-btn" onclick="closeModal('roleModal')">×</button>
+    </div>
+    <div style="text-align:center; margin:10px 0; background:#fff; border:1px solid #d1d5db; border-radius:8px; padding:6px;">
+      <img id="roleSigPreview" alt="Preview TTD" style="max-height:80px; max-width:100%;" />
+    </div>
+    <div class="role-choice-grid">
+      <button class="role-btn" onclick="chooseSigRole('PIC Staging')">
+        PIC Staging
+        <small id="rolePicNote"></small>
+      </button>
+      <button class="role-btn" onclick="chooseSigRole('Rider')">
+        Rider
+        <small id="roleRiderNote"></small>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: POPUP ISI NAMA -->
+<div class="modal-backdrop" id="nameModal">
+  <div class="modal-card" style="max-width:340px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong style="font-size:15px;" id="nameModalTitle">Isi Nama</strong>
+      <button class="close-btn" onclick="closeModal('nameModal')">×</button>
+    </div>
+    <input class="mock-input" id="sigNameInput" type="text" placeholder="Ketik nama lengkap..." />
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button class="btn-sm outline" style="flex:1;" onclick="closeModal('nameModal')">Batal</button>
+      <button class="btn-sm" style="flex:1;" onclick="confirmSigName()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: KONFIRMASI BUAT JIKA TTD BELUM LENGKAP -->
+<div class="modal-backdrop" id="confirmBuatModal">
+  <div class="modal-card" style="max-width:340px;">
+    <strong style="font-size:15px;">TTD Belum Lengkap</strong>
+    <p class="setting-note" style="margin-top:8px;" id="confirmBuatMsg"></p>
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button class="btn-sm outline" style="flex:1;" onclick="closeModal('confirmBuatModal')">Lengkapi TTD</button>
+      <button class="btn-sm" style="flex:1;" onclick="finalizeSerahTerima()">Tetap Buat</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fallback File Input (jika dibuka di browser biasa) -->
+<input type="file" id="browserFileInput" accept="image/*" style="display:none;" />
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/18W0CdSGQM4DI40NzHPZH6Y6WzLznDb-cN7J5MJRG1dc/edit?usp=sharing';
+const APPS_SCRIPT_CODE = `/**
+ * Google Apps Script Backend - DATA PARCEL & SERAH TERIMA PARCEL
+ * Terhubung ke Spreadsheet:
+ * https://docs.google.com/spreadsheets/d/18W0CdSGQM4DI40NzHPZH6Y6WzLznDb-cN7J5MJRG1dc/edit
+ *
+ * Cara Deploy:
+ * 1. Buka Spreadsheet di atas -> menu Ekstensi -> Apps Script
+ * 2. Hapus semua kode lama, tempel (paste) seluruh isi file Code.gs ini
+ * 3. Klik Simpan (Ctrl+S / Cmd+S)
+ * 4. Klik Terapkan (Deploy) -> Deployment baru (New deployment)
+ * 5. Pilih jenis: Aplikasi Web (Web app)
+ *    - Jalankan sebagai: Saya (Me)
+ *    - Yang memiliki akses: Siapa saja (Anyone)
+ * 6. Klik Terapkan -> Izinkan akses -> Salin URL Web App (.../exec)
+ * 7. Tempel URL Web App tersebut ke menu SETTING di aplikasi Android Data Parcel.
+ */
+
+const SPREADSHEET_ID = '18W0CdSGQM4DI40NzHPZH6Y6WzLznDb-cN7J5MJRG1dc';
+
+const SHEET_PARCEL = 'DATA_PARCEL';
+const SHEET_ST = 'SERAH_TERIMA';
+const SHEET_ST_DETAIL = 'SERAH_TERIMA_DETAIL';
+const SHEET_SETTINGS = 'SETTINGS';
+
+const DEFAULT_SETTINGS = {
+  jenisData: ['Data Masuk (Inbound)', 'Paket Return / Hold'],
+  ketAtas: ['Reguler', 'COD', 'Fragile', 'Salah Sortir', 'Alamat Kurang Lengkap', 'Lainnya'],
+  ketBawah: ['Diterima Rider', 'Serah Terima Staging', 'Pending Kirim', 'Hold Cabang', 'Return ke Hub', 'Lainnya']
+};
+
+function getSpreadsheet() {
+  return SpreadsheetApp.openById(SPREADSHEET_ID);
+}
+
+function ensureSheets() {
+  const ss = getSpreadsheet();
+
+  const configs = [
+    {
+      name: SHEET_PARCEL,
+      headers: ['ID', 'Waktu Input', 'Jenis Data', 'No AWB', 'Keterangan', 'Keterangan Manual', 'Sumber']
+    },
+    {
+      name: SHEET_ST,
+      headers: ['No Form', 'Waktu Buat', 'Total Parcel', 'Daftar AWB & KET', 'PIC Staging', 'TTD PIC (Base64)', 'Rider', 'TTD Rider (Base64)', 'Items JSON']
+    },
+    {
+      name: SHEET_ST_DETAIL,
+      headers: ['No Form', 'Waktu Buat', 'No AWB', 'Keterangan', 'PIC Staging', 'Rider']
+    },
+    {
+      name: SHEET_SETTINGS,
+      headers: ['Key', 'Value JSON', 'Updated At']
+    }
+  ];
+
+  configs.forEach(cfg => {
+    let sh = ss.getSheetByName(cfg.name);
+    if (!sh) {
+      sh = ss.insertSheet(cfg.name);
+    }
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(cfg.headers);
+      const headerRange = sh.getRange(1, 1, 1, cfg.headers.length);
+      headerRange.setBackground('#CFE2F3');
+      headerRange.setFontWeight('bold');
+      headerRange.setBorder(true, true, true, true, true, true, '#9CA3AF', SpreadsheetApp.BorderStyle.SOLID);
+      sh.setFrozenRows(1);
+    }
+  });
+
+  // Inisialisasi default settings jika belum ada
+  const setSheet = ss.getSheetByName(SHEET_SETTINGS);
+  if (setSheet.getLastRow() <= 1) {
+    const now = formatWib();
+    setSheet.appendRow(['jenisData', JSON.stringify(DEFAULT_SETTINGS.jenisData), now]);
+    setSheet.appendRow(['ketAtas', JSON.stringify(DEFAULT_SETTINGS.ketAtas), now]);
+    setSheet.appendRow(['ketBawah', JSON.stringify(DEFAULT_SETTINGS.ketBawah), now]);
+  }
+
+  return ss;
+}
+
+function formatWib(dateObj) {
+  const d = dateObj || new Date();
+  return Utilities.formatDate(d, 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss');
+}
+
+function jsonOut(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function readSettings(ss) {
+  const sh = ss.getSheetByName(SHEET_SETTINGS);
+  const res = {
+    jenisData: DEFAULT_SETTINGS.jenisData.slice(),
+    ketAtas: DEFAULT_SETTINGS.ketAtas.slice(),
+    ketBawah: DEFAULT_SETTINGS.ketBawah.slice()
+  };
+  if (!sh || sh.getLastRow() < 2) return res;
+  const rows = sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues();
+  rows.forEach(r => {
+    const key = String(r[0] || '').trim();
+    if (key && r[1]) {
+      try {
+        const parsed = JSON.parse(r[1]);
+        if (Array.isArray(parsed) && parsed.length > 0) res[key] = parsed;
+      } catch (e) {}
+    }
+  });
+  return res;
+}
+
+function readParcels(ss, limit) {
+  const sh = ss.getSheetByName(SHEET_PARCEL);
+  if (!sh || sh.getLastRow() < 2) return [];
+  const total = sh.getLastRow() - 1;
+  const count = Math.min(total, limit || 300);
+  const startRow = Math.max(2, sh.getLastRow() - count + 1);
+  const rows = sh.getRange(startRow, 1, count, 7).getValues();
+  return rows.reverse().map(r => ({
+    id: String(r[0] || ''),
+    timestamp: (r[1] instanceof Date) ? formatWib(r[1]) : String(r[1] || ''),
+    jenisData: String(r[2] || ''),
+    awb: String(r[3] || ''),
+    ket: String(r[4] || ''),
+    ketManual: String(r[5] || ''),
+    source: String(r[6] || 'Spreadsheet')
+  }));
+}
+
+function readSerahTerima(ss, limit) {
+  const sh = ss.getSheetByName(SHEET_ST);
+  if (!sh || sh.getLastRow() < 2) return [];
+  const total = sh.getLastRow() - 1;
+  const count = Math.min(total, limit || 100);
+  const startRow = Math.max(2, sh.getLastRow() - count + 1);
+  const rows = sh.getRange(startRow, 1, count, 9).getValues();
+  return rows.reverse().map(r => {
+    let items = [];
+    try {
+      items = r[8] ? JSON.parse(r[8]) : [];
+    } catch (e) {
+      items = [];
+    }
+    return {
+      formNo: String(r[0] || ''),
+      timestamp: (r[1] instanceof Date) ? formatWib(r[1]) : String(r[1] || ''),
+      total: Number(r[2] || items.length || 0),
+      summary: String(r[3] || ''),
+      picName: String(r[4] || ''),
+      picSig: String(r[5] || ''),
+      riderName: String(r[6] || ''),
+      riderSig: String(r[7] || ''),
+      items: items
+    };
+  });
+}
+
+function doGet(e) {
+  try {
+    const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'ping';
+    const ss = ensureSheets();
+
+    if (action === 'ping') {
+      const pCount = Math.max(0, ss.getSheetByName(SHEET_PARCEL).getLastRow() - 1);
+      const sCount = Math.max(0, ss.getSheetByName(SHEET_ST).getLastRow() - 1);
+      return jsonOut({
+        ok: true,
+        spreadsheetName: ss.getName(),
+        spreadsheetId: SPREADSHEET_ID,
+        parcelCount: pCount,
+        serahTerimaCount: sCount,
+        serverTime: formatWib()
+      });
+    }
+
+    if (action === 'getAll') {
+      return jsonOut({
+        ok: true,
+        spreadsheetName: ss.getName(),
+        settings: readSettings(ss),
+        parcels: readParcels(ss, 300),
+        serahTerima: readSerahTerima(ss, 80),
+        serverTime: formatWib()
+      });
+    }
+
+    return jsonOut({ ok: false, error: 'Action GET tidak dikenal: ' + action });
+  } catch (err) {
+    return jsonOut({ ok: false, error: String(err) });
+  }
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(15000);
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+    const payload = JSON.parse(raw);
+    const action = payload.action || '';
+    const ss = ensureSheets();
+    const now = formatWib();
+
+    if (action === 'saveParcel') {
+      const items = Array.isArray(payload.items) ? payload.items : [];
+      if (items.length === 0) return jsonOut({ ok: false, error: 'Tidak ada data AWB untuk disimpan.' });
+
+      const sh = ss.getSheetByName(SHEET_PARCEL);
+      const rows = items.map((it, idx) => [
+        it.id || ('PRC-' + Date.now() + '-' + idx),
+        "'" + (it.timestamp || now),
+        it.jenisData || '',
+        "'" + String(it.awb || ''),
+        it.ket || '',
+        it.ketManual || '',
+        it.source || 'Android App'
+      ]);
+      const startRow = sh.getLastRow() + 1;
+      const range = sh.getRange(startRow, 1, rows.length, 7);
+      range.setValues(rows);
+      range.setBorder(true, true, true, true, true, true, '#D1D5DB', SpreadsheetApp.BorderStyle.SOLID);
+
+      return jsonOut({ ok: true, savedCount: rows.length, serverTime: now });
+    }
+
+    if (action === 'saveSerahTerima') {
+      const rec = payload.record || {};
+      const items = Array.isArray(rec.items) ? rec.items : [];
+      const formNo = rec.formNo || ('ST-' + Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyyMMdd-HHmmss'));
+      const ts = rec.timestamp || now;
+
+      const summaryText = items.map((it, i) => (i + 1) + '. ' + it.awb + ' (' + (it.ket || '-') + ')').join('\\n');
+
+      // Lindungi batas 50.000 karakter per sel Google Sheets
+      const safePicSig = String(rec.picSig || '').length <= 45000 ? String(rec.picSig || '') : '';
+      const safeRiderSig = String(rec.riderSig || '').length <= 45000 ? String(rec.riderSig || '') : '';
+      const safeItemsJson = JSON.stringify(items);
+
+      const sh = ss.getSheetByName(SHEET_ST);
+      const stRow = [
+        formNo,
+        "'" + ts,
+        items.length,
+        summaryText,
+        rec.picName || '',
+        safePicSig,
+        rec.riderName || '',
+        safeRiderSig,
+        safeItemsJson.length <= 45000 ? safeItemsJson : '[]'
+      ];
+      sh.appendRow(stRow);
+      sh.getRange(sh.getLastRow(), 1, 1, stRow.length)
+        .setBorder(true, true, true, true, true, true, '#D1D5DB', SpreadsheetApp.BorderStyle.SOLID);
+
+      if (items.length > 0) {
+        const shDet = ss.getSheetByName(SHEET_ST_DETAIL);
+        const detRows = items.map(it => [
+          formNo,
+          "'" + ts,
+          "'" + String(it.awb || ''),
+          it.ket || '',
+          rec.picName || '',
+          rec.riderName || ''
+        ]);
+        const dStart = shDet.getLastRow() + 1;
+        const dRange = shDet.getRange(dStart, 1, detRows.length, 6);
+        dRange.setValues(detRows);
+        dRange.setBorder(true, true, true, true, true, true, '#D1D5DB', SpreadsheetApp.BorderStyle.SOLID);
+      }
+
+      return jsonOut({ ok: true, formNo: formNo, savedItems: items.length, serverTime: now });
+    }
+
+    if (action === 'saveSettings') {
+      const sh = ss.getSheetByName(SHEET_SETTINGS);
+      const data = payload.settings || {};
+      const keys = ['jenisData', 'ketAtas', 'ketBawah'];
+      if (sh.getLastRow() > 1) {
+        sh.getRange(2, 1, sh.getLastRow() - 1, 3).clearContent();
+      }
+      const rows = keys.map(k => [
+        k,
+        JSON.stringify(Array.isArray(data[k]) ? data[k] : DEFAULT_SETTINGS[k]),
+        now
+      ]);
+      sh.getRange(2, 1, rows.length, 3).setValues(rows);
+      return jsonOut({ ok: true, serverTime: now });
+    }
+
+    return jsonOut({ ok: false, error: 'Action POST tidak dikenal: ' + action });
+  } catch (err) {
+    return jsonOut({ ok: false, error: String(err) });
+  } finally {
+    try { lock.releaseLock(); } catch (e) {}
+  }
+}
+`;
+
+const DEFAULT_SETTINGS = {
+  jenisData: ['Data Masuk (Inbound)', 'Paket Return / Hold'],
+  ketAtas: ['Reguler', 'COD', 'Fragile', 'Salah Sortir', 'Alamat Kurang Lengkap', 'Lainnya'],
+  ketBawah: ['Diterima Rider', 'Serah Terima Staging', 'Pending Kirim', 'Hold Cabang', 'Return ke Hub', 'Lainnya']
+};
+
+const isNative = () => typeof window.AndroidBridge !== 'undefined';
+
+let state = {
+  theme: 'light',
+  scriptUrl: '',
+  settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+  topBatch: [],
+  botBatch: [],
+  pic: { name: '', sig: '' },
+  rider: { name: '', sig: '' },
+  currentFormNo: '',
+  currentFormTime: '',
+  historyParcel: [],
+  historyST: [],
+  syncQueue: []
+};
+
+let pendingPhotoTarget = 'top';
+let pendingSigDataUrl = '';
+let pendingSigRole = '';
+let histFilter = 'all';
+let httpCallbacks = {};
+let httpSeq = 1;
+let isFlushing = false;
+
+// --- Storage ---
+function loadState() {
+  try {
+    state.theme = localStorage.getItem('dp_theme') || 'light';
+    state.scriptUrl = localStorage.getItem('dp_script_url') || '';
+    const savedSet = JSON.parse(localStorage.getItem('dp_settings') || 'null');
+    if (savedSet && savedSet.jenisData) state.settings = savedSet;
+    state.historyParcel = JSON.parse(localStorage.getItem('dp_hist_parcel') || '[]');
+    state.historyST = JSON.parse(localStorage.getItem('dp_hist_st') || '[]');
+    state.syncQueue = JSON.parse(localStorage.getItem('dp_sync_queue') || '[]');
+  } catch (e) {}
+}
+
+function persistState() {
+  localStorage.setItem('dp_theme', state.theme);
+  localStorage.setItem('dp_script_url', state.scriptUrl);
+  localStorage.setItem('dp_settings', JSON.stringify(state.settings));
+  localStorage.setItem('dp_hist_parcel', JSON.stringify(state.historyParcel.slice(0, 400)));
+  localStorage.setItem('dp_hist_st', JSON.stringify(state.historyST.slice(0, 120)));
+  localStorage.setItem('dp_sync_queue', JSON.stringify(state.syncQueue));
+}
+
+// --- UI Helpers ---
+let toastTimer = null;
+function showToast(msg, type = '') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = 'toast'; }, 2600);
+}
+
+function formatWibNow(d = new Date()) {
+  try {
+    const p = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Jakarta',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+    }).formatToParts(d).reduce((a, b) => (a[b.type] = b.value, a), {});
+    return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}:${p.second}`;
+  } catch (e) {
+    return d.toISOString().replace('T', ' ').slice(0, 19);
+  }
+}
+
+function makeFormNo() {
+  const t = formatWibNow().replace(/[^0-9]/g, '');
+  return 'ST-' + t.slice(0, 8) + '-' + t.slice(8, 14);
+}
+
+function setTheme(theme) {
+  state.theme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('themeLightBtn').classList.toggle('active', state.theme === 'light');
+  document.getElementById('themeDarkBtn').classList.toggle('active', state.theme === 'dark');
+  persistState();
+  if (isNative() && window.AndroidBridge.setThemeMode) {
+    window.AndroidBridge.setThemeMode(state.theme === 'dark');
+  }
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+window.handleAndroidBack = function() {
+  const openModals = document.querySelectorAll('.modal-backdrop.open');
+  if (openModals.length > 0) {
+    openModals[openModals.length - 1].classList.remove('open');
+    return true;
+  }
+  return false;
+};
+
+function switchTab(btn) {
+  document.querySelectorAll('.dtab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(btn.dataset.tab).classList.add('active');
+  if (btn.dataset.tab === 'tabHistory') renderHistory();
+  if (btn.dataset.tab === 'tabDataIn') renderDataInConfig();
+}
+
+function openSheetLink(e) {
+  e.preventDefault();
+  if (isNative()) window.AndroidBridge.openExternalUrl(SPREADSHEET_URL);
+  else window.open(SPREADSHEET_URL, '_blank');
+}
+
+function copyAppsScript() {
+  if (isNative()) {
+    window.AndroidBridge.copyToClipboard(APPS_SCRIPT_CODE);
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(APPS_SCRIPT_CODE).then(() => showToast('Code.gs disalin!', 'success'));
+  } else {
+    showToast('Salin manual dari kotak kode', 'warn');
+  }
+}
+
+// --- Dropdown Rendering ---
+function ensureLainnya(arr) {
+  const list = arr.filter(x => String(x || '').trim() !== '');
+  if (!list.some(x => x.toLowerCase() === 'lainnya')) list.push('Lainnya');
+  return list;
+}
+
+function renderDropdowns() {
+  const jSel = document.getElementById('topJenisData');
+  const prevJ = jSel.value;
+  jSel.innerHTML = '';
+  state.settings.jenisData.slice(0, 2).forEach(opt => {
+    const o = document.createElement('option');
+    o.value = opt; o.textContent = opt;
+    jSel.appendChild(o);
+  });
+  if (prevJ && state.settings.jenisData.includes(prevJ)) jSel.value = prevJ;
+
+  const k1 = document.getElementById('topKet1');
+  const prevK1 = k1.value;
+  k1.innerHTML = '<option value="">-- Pilih KET --</option>';
+  ensureLainnya(state.settings.ketAtas).forEach(opt => {
+    const o = document.createElement('option');
+    o.value = opt; o.textContent = opt;
+    k1.appendChild(o);
+  });
+  if (prevK1) k1.value = prevK1;
+  syncTopKet2State();
+
+  const kb = document.getElementById('botKet');
+  const prevKb = kb.value;
+  kb.innerHTML = '<option value="">-- Pilih KET --</option>';
+  ensureLainnya(state.settings.ketBawah).forEach(opt => {
+    const o = document.createElement('option');
+    o.value = opt; o.textContent = opt;
+    kb.appendChild(o);
+  });
+  if (prevKb) kb.value = prevKb;
+}
+
+function syncTopKet2State() {
+  const k1 = document.getElementById('topKet1').value;
+  const k2 = document.getElementById('topKet2');
+  const isOther = k1.toLowerCase() === 'lainnya';
+  k2.disabled = !isOther;
+  if (!isOther) k2.value = '';
+}
+
+// --- TOP SECTION LOGIC ---
+function getTopKetValues() {
+  const ket1 = document.getElementById('topKet1').value.trim();
+  const ket2 = document.getElementById('topKet2').value.trim();
+  if (ket1.toLowerCase() === 'lainnya') {
+    return { ket: 'Lainnya', ketManual: ket2, display: ket2 ? `Lainnya: ${ket2}` : 'Lainnya' };
+  }
+  return { ket: ket1 || '-', ketManual: '', display: ket1 || '-' };
+}
+
+function addTopAwbFromInput(forceVal) {
+  const inp = document.getElementById('topAwb');
+  const awb = String(forceVal !== undefined ? forceVal : inp.value).trim();
+  if (!awb) {
+    showToast('Isi / scan nomor AWB terlebih dahulu', 'warn');
+    return false;
+  }
+  const jenisData = document.getElementById('topJenisData').value || '';
+  const ketObj = getTopKetValues();
+
+  // If Lainnya is chosen but manual ket still empty on typing, prompt user gently
+  if (ketObj.ket === 'Lainnya' && !ketObj.ketManual && forceVal === undefined) {
+    showToast('Isi kolom KET ke-2 (Lainnya) dulu ya', 'warn');
+    document.getElementById('topKet2').focus();
+    return false;
+  }
+
+  state.topBatch.unshift({
+    id: 'PRC-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+    timestamp: formatWibNow(),
+    jenisData,
+    awb,
+    ket: ketObj.ket,
+    ketManual: ketObj.ketManual,
+    displayKet: ketObj.display
+  });
+  inp.value = '';
+  renderTopBox();
+  showToast(`AWB ${awb} ditambahkan`, 'success');
+  return true;
+}
+
+function removeTopItem(idx) {
+  state.topBatch.splice(idx, 1);
+  renderTopBox();
+}
+
+function renderTopBox() {
+  const box = document.getElementById('topDataBox');
+  document.getElementById('topCount').textContent = state.topBatch.length;
+  if (state.topBatch.length === 0) {
+    box.innerHTML = '<div class="data-box-empty">AWB otomatis tampil di sini setelah diisi / discan</div>';
+    return;
+  }
+  box.innerHTML = state.topBatch.map((it, idx) => `
+    <div class="awb-item">
+      <div class="awb-item-main">
+        <div class="awb-item-no">${esc(it.awb)}</div>
+        <div class="awb-item-meta">${esc(it.jenisData)} • ${esc(it.displayKet || it.ket)}</div>
+      </div>
+      <button class="awb-del" onclick="removeTopItem(${idx})" aria-label="Hapus">×</button>
+    </div>
+  `).join('');
+}
+
+async function submitTopInpute() {
+  const strayAwb = document.getElementById('topAwb').value.trim();
+  if (strayAwb) {
+    addTopAwbFromInput(strayAwb);
+  }
+  if (state.topBatch.length === 0) {
+    showToast('Belum ada data AWB untuk diinput', 'warn');
+    return;
+  }
+  const batch = state.topBatch.slice().reverse();
+  const btn = document.getElementById('btnInpute');
+  btn.disabled = true;
+
+  const jobId = 'JOB-' + Date.now();
+  const histEntries = batch.map(it => ({
+    ...it,
+    syncStatus: 'pending',
+    jobId
+  }));
+  state.historyParcel = histEntries.concat(state.historyParcel);
+  state.topBatch = [];
+  document.getElementById('topKet2').value = '';
+  renderTopBox();
+  persistState();
+
+  const res = await sendToSheetOrQueue({
+    jobId,
+    type: 'parcel',
+    payload: { action: 'saveParcel', items: batch.map(x => ({...x, source: 'Android App'})) }
+  });
+
+  btn.disabled = false;
+  if (res.synced) {
+    markJobSynced(jobId);
+    showToast(`✓ ${batch.length} AWB tersimpan ke Spreadsheet`, 'success');
+  } else if (res.queued) {
+    showToast(`Tersimpan lokal & antre (${batch.length} AWB)`, 'warn');
+  }
+  updateSyncPill();
+}
+
+// --- BOTTOM SECTION LOGIC ---
+function getBotKetValue() {
+  const k = document.getElementById('botKet').value.trim();
+  if (!k) return '';
+  if (k.toLowerCase() === 'lainnya') {
+    const m = document.getElementById('botKetOther').value.trim();
+    return m ? `Lainnya: ${m}` : 'Lainnya';
+  }
+  return k;
+}
+
+function confirmBotAwb() {
+  const awbInp = document.getElementById('botAwb');
+  const awb = awbInp.value.trim();
+  if (!awb) {
+    showToast('Isi / scan nomor AWB dulu', 'warn');
+    return;
+  }
+  const ket = getBotKetValue();
+  if (!ket) {
+    showToast('Pilih KET terlebih dahulu', 'warn');
+    return;
+  }
+  if (ket === 'Lainnya') {
+    showToast('Isi keterangan lainnya dulu', 'warn');
+    document.getElementById('botKetOther').focus();
+    return;
+  }
+  state.botBatch.push({ awb, ket });
+  awbInp.value = '';
+  renderBotBox();
+  renderBottomPreview();
+  showToast(`✓ ${awb} (${ket}) masuk daftar serah terima`, 'success');
+}
+
+function removeBotItem(idx) {
+  state.botBatch.splice(idx, 1);
+  renderBotBox();
+  renderBottomPreview();
+}
+
+function renderBotBox() {
+  const box = document.getElementById('botDataBox');
+  document.getElementById('botCount').textContent = state.botBatch.length;
+  if (state.botBatch.length === 0) {
+    box.innerHTML = '<div class="data-box-empty">Pilih &amp; konfirmasi KET agar AWB masuk ke sini</div>';
+    return;
+  }
+  box.innerHTML = state.botBatch.map((it, idx) => `
+    <div class="awb-item">
+      <div class="awb-item-main">
+        <div class="awb-item-no">${esc(it.awb)}</div>
+        <div class="awb-item-meta">${esc(it.ket)}</div>
+      </div>
+      <button class="awb-del" onclick="removeBotItem(${idx})" aria-label="Hapus">×</button>
+    </div>
+  `).join('');
+}
+
+// --- Signature Canvas ---
+let ttdCanvas, ttdCtx, ttdDrawing = false, ttdHasInk = false, lastX = 0, lastY = 0;
+
+function initTtdCanvas() {
+  ttdCanvas = document.getElementById('ttdCanvas');
+  resizeTtdCanvas();
+  ttdCtx = ttdCanvas.getContext('2d');
+  configureTtdCtx();
+
+  const getPos = (e) => {
+    const rect = ttdCanvas.getBoundingClientRect();
+    const touch = e.touches && e.touches[0] ? e.touches[0] : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0] : e);
+    return {
+      x: touch.clientX - rect.left,
+      y: touch.clientY - rect.top
+    };
+  };
+
+  const start = (e) => {
+    e.preventDefault();
+    ttdDrawing = true;
+    const p = getPos(e);
+    lastX = p.x; lastY = p.y;
+    ttdCtx.beginPath();
+    ttdCtx.moveTo(lastX, lastY);
+  };
+
+  const move = (e) => {
+    if (!ttdDrawing) return;
+    e.preventDefault();
+    const p = getPos(e);
+    ttdCtx.lineTo(p.x, p.y);
+    ttdCtx.stroke();
+    lastX = p.x; lastY = p.y;
+    if (!ttdHasInk) {
+      ttdHasInk = true;
+      document.getElementById('ttdBox').classList.add('has-ink');
+      document.getElementById('ttdHint').style.display = 'none';
+    }
+  };
+
+  const end = (e) => {
+    if (!ttdDrawing) return;
+    e.preventDefault();
+    ttdDrawing = false;
+  };
+
+  ttdCanvas.addEventListener('pointerdown', (e) => {
+    try { ttdCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+    start(e);
+  });
+  ttdCanvas.addEventListener('pointermove', move);
+  ttdCanvas.addEventListener('pointerup', end);
+  ttdCanvas.addEventListener('pointercancel', end);
+}
+
+function resizeTtdCanvas() {
+  const box = document.getElementById('ttdBox');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(180, box.clientWidth);
+  const h = Math.max(110, box.clientHeight);
+  ttdCanvas.width = w * dpr;
+  ttdCanvas.height = h * dpr;
+  ttdCanvas.style.width = w + 'px';
+  ttdCanvas.style.height = h + 'px';
+  const ctx = ttdCanvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+}
+
+function configureTtdCtx() {
+  ttdCtx.strokeStyle = '#111111';
+  ttdCtx.lineWidth = 2.6;
+  ttdCtx.lineCap = 'round';
+  ttdCtx.lineJoin = 'round';
+}
+
+function clearTtdCanvas() {
+  ttdCtx.clearRect(0, 0, ttdCanvas.width, ttdCanvas.height);
+  ttdHasInk = false;
+  document.getElementById('ttdBox').classList.remove('has-ink');
+  const hint = document.getElementById('ttdHint');
+  hint.style.display = 'flex';
+  if (state.pic.name && !state.rider.name) {
+    hint.textContent = 'TTD berikutnya untuk Rider';
+  } else if (!state.pic.name && state.rider.name) {
+    hint.textContent = 'TTD berikutnya untuk PIC Staging';
+  } else {
+    hint.textContent = 'Tanda tangan di sini';
+  }
+}
+
+function getCompressedSignatureDataUrl() {
+  const off = document.createElement('canvas');
+  off.width = 240;
+  off.height = 110;
+  const octx = off.getContext('2d');
+  octx.fillStyle = '#ffffff';
+  octx.fillRect(0, 0, off.width, off.height);
+  octx.drawImage(ttdCanvas, 0, 0, off.width, off.height);
+  return off.toDataURL('image/png');
+}
+
+function finishTtdStroke() {
+  if (!ttdHasInk) {
+    showToast('Gambar tanda tangan terlebih dahulu', 'warn');
+    return;
+  }
+  pendingSigDataUrl = getCompressedSignatureDataUrl();
+  document.getElementById('roleSigPreview').src = pendingSigDataUrl;
+  document.getElementById('rolePicNote').textContent = state.pic.name ? `✓ ${state.pic.name}` : 'Belum diisi';
+  document.getElementById('roleRiderNote').textContent = state.rider.name ? `✓ ${state.rider.name}` : 'Belum diisi';
+  openModal('roleModal');
+}
+
+function chooseSigRole(role) {
+  pendingSigRole = role;
+  closeModal('roleModal');
+  document.getElementById('nameModalTitle').textContent = `Nama ${role}`;
+  const existing = role === 'PIC Staging' ? state.pic.name : state.rider.name;
+  const inp = document.getElementById('sigNameInput');
+  inp.value = existing || '';
+  openModal('nameModal');
+  setTimeout(() => inp.focus(), 120);
+}
+
+function confirmSigName() {
+  const name = document.getElementById('sigNameInput').value.trim();
+  if (!name) {
+    showToast('Nama wajib diisi', 'warn');
+    return;
+  }
+  if (pendingSigRole === 'PIC Staging') {
+    state.pic = { name, sig: pendingSigDataUrl };
+  } else {
+    state.rider = { name, sig: pendingSigDataUrl };
+  }
+  closeModal('nameModal');
+  clearTtdCanvas();
+  renderBottomPreview();
+  updateSigPills();
+
+  if (state.pic.name && !state.rider.name) {
+    showToast(`✓ TTD PIC (${name}) masuk! Silakan TTD Rider.`, 'success');
+  } else if (!state.pic.name && state.rider.name) {
+    showToast(`✓ TTD Rider (${name}) masuk! Silakan TTD PIC Staging.`, 'success');
+  } else {
+    showToast(`✓ Kedua TTD lengkap! Siap tekan Buat.`, 'success');
+  }
+}
+
+function updateSigPills() {
+  const pp = document.getElementById('picStatusPill');
+  const rp = document.getElementById('riderStatusPill');
+  pp.textContent = state.pic.name ? `PIC: ${state.pic.name}` : 'PIC: -';
+  rp.textContent = state.rider.name ? `Rider: ${state.rider.name}` : 'Rider: -';
+  pp.classList.toggle('done', !!state.pic.name);
+  rp.classList.toggle('done', !!state.rider.name);
+  document.getElementById('stDraftHint').textContent = (state.pic.name && state.rider.name)
+    ? 'TTD lengkap! Tekan Buat'
+    : 'Lengkapi AWB & TTD PIC / Rider';
+}
+
+function renderBottomPreview() {
+  const hasAny = state.botBatch.length > 0 || state.pic.name || state.rider.name;
+  document.getElementById('outputEmpty').style.display = hasAny ? 'none' : 'flex';
+  document.getElementById('outputCard').style.display = hasAny ? 'block' : 'none';
+
+  document.getElementById('outFormNo').textContent = state.currentFormNo ? `No: ${state.currentFormNo}` : 'No: DRAFT';
+  document.getElementById('outDate').textContent = state.currentFormTime || formatWibNow() + ' WIB';
+
+  const tbody = document.getElementById('outTableBody');
+  if (state.botBatch.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#6b7280;font-style:italic;">Belum ada AWB</td></tr>';
+  } else {
+    tbody.innerHTML = state.botBatch.map((it, i) => `
+      <tr>
+        <td style="text-align:center;">${i + 1}</td>
+        <td style="font-weight:700;word-break:break-all;">${esc(it.awb)}</td>
+        <td>${esc(it.ket)}</td>
+      </tr>
+    `).join('');
+  }
+  document.getElementById('outTotal').textContent = `Total Parcel: ${state.botBatch.length}`;
+
+  const picWrap = document.getElementById('outPicSigWrap');
+  picWrap.innerHTML = state.pic.sig ? `<img src="${state.pic.sig}" alt="TTD PIC" />` : '<span class="st-sig-placeholder">Belum TTD</span>';
+  document.getElementById('outPicName').textContent = state.pic.name ? `( ${state.pic.name} )` : '( ................ )';
+
+  const riderWrap = document.getElementById('outRiderSigWrap');
+  riderWrap.innerHTML = state.rider.sig ? `<img src="${state.rider.sig}" alt="TTD Rider" />` : '<span class="st-sig-placeholder">Belum TTD</span>';
+  document.getElementById('outRiderName').textContent = state.rider.name ? `( ${state.rider.name} )` : '( ................ )';
+}
+
+function onClickBuat() {
+  const strayAwb = document.getElementById('botAwb').value.trim();
+  const strayKet = getBotKetValue();
+  if (strayAwb && strayKet && strayKet !== 'Lainnya') {
+    state.botBatch.push({ awb: strayAwb, ket: strayKet });
+    document.getElementById('botAwb').value = '';
+    renderBotBox();
+  }
+
+  if (state.botBatch.length === 0) {
+    showToast('Masukkan minimal 1 AWB pada Serah Terima', 'warn');
+    return;
+  }
+
+  if (!state.pic.name || !state.rider.name) {
+    const missing = [];
+    if (!state.pic.name) missing.push('PIC Staging');
+    if (!state.rider.name) missing.push('Rider');
+    document.getElementById('confirmBuatMsg').textContent =
+      `TTD ${missing.join(' dan ')} belum diisi. Tetap buat form sekarang?`;
+    openModal('confirmBuatModal');
+    return;
+  }
+  finalizeSerahTerima();
+}
+
+async function finalizeSerahTerima() {
+  closeModal('confirmBuatModal');
+  const formNo = makeFormNo();
+  const ts = formatWibNow();
+  state.currentFormNo = formNo;
+  state.currentFormTime = ts + ' WIB';
+
+  const record = {
+    formNo,
+    timestamp: ts,
+    items: state.botBatch.slice(),
+    total: state.botBatch.length,
+    picName: state.pic.name,
+    picSig: state.pic.sig,
+    riderName: state.rider.name,
+    riderSig: state.rider.sig,
+    syncStatus: 'pending'
+  };
+
+  renderBottomPreview();
+  document.getElementById('outputActions').style.display = 'flex';
+  document.getElementById('outputFrame').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  const jobId = 'STJOB-' + Date.now();
+  record.jobId = jobId;
+  state.historyST.unshift(record);
+  persistState();
+
+  const btn = document.getElementById('btnBuat');
+  btn.disabled = true;
+  const res = await sendToSheetOrQueue({
+    jobId,
+    type: 'st',
+    payload: { action: 'saveSerahTerima', record }
+  });
+  btn.disabled = false;
+
+  if (res.synced) {
+    markJobSynced(jobId);
+    showToast(`✓ Form ${formNo} tersimpan ke Spreadsheet`, 'success');
+  } else if (res.queued) {
+    showToast(`Form ${formNo} tersimpan lokal & antre online`, 'warn');
+  }
+  updateSyncPill();
+}
+
+function resetBottomForm() {
+  state.botBatch = [];
+  state.pic = { name: '', sig: '' };
+  state.rider = { name: '', sig: '' };
+  state.currentFormNo = '';
+  state.currentFormTime = '';
+  document.getElementById('botAwb').value = '';
+  document.getElementById('outputActions').style.display = 'none';
+  clearTtdCanvas();
+  renderBotBox();
+  updateSigPills();
+  renderBottomPreview();
+  showToast('Siap buat Form Serah Terima baru');
+}
+
+// --- Render Crisp PNG Card (for Save & WhatsApp Share) ---
+async function buildHandoverPng(rec) {
+  const data = rec || {
+    formNo: state.currentFormNo || 'DRAFT',
+    timestamp: state.currentFormTime || formatWibNow() + ' WIB',
+    items: state.botBatch,
+    picName: state.pic.name,
+    picSig: state.pic.sig,
+    riderName: state.rider.name,
+    riderSig: state.rider.sig
+  };
+  const W = 900;
+  const pad = 36;
+  const rowH = 44;
+  const rows = Math.max(1, data.items.length);
+  const H = 175 + 48 + rows * rowH + 46 + 215 + pad;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#111111';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(12, 12, W - 24, H - 24);
+
+  ctx.fillStyle = '#111111';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 30px Arial, sans-serif';
+  ctx.fillText('FORM SERAH TERIMA PARCEL', W / 2, 72);
+
+  ctx.font = '18px Arial, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(`No Form: ${data.formNo}`, pad, 114);
+  ctx.textAlign = 'right';
+  ctx.fillText(`Tanggal: ${data.timestamp}`, W - pad, 114);
+
+  ctx.strokeStyle = '#111111';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(pad, 132);
+  ctx.lineTo(W - pad, 132);
+  ctx.stroke();
+
+  // Table
+  const ty = 158;
+  const c0 = pad, c1 = pad + 72, c2 = W - pad - 280, c3 = W - pad;
+  ctx.fillStyle = '#cfe2f3';
+  ctx.fillRect(c0, ty, c3 - c0, 46);
+  ctx.strokeStyle = '#111111';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(c0, ty, c3 - c0, 46);
+
+  ctx.fillStyle = '#111111';
+  ctx.font = 'bold 20px Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('No', (c0 + c1) / 2, ty + 30);
+  ctx.textAlign = 'left';
+  ctx.fillText('Nomor AWB', c1 + 14, ty + 30);
+  ctx.fillText('Keterangan', c2 + 14, ty + 30);
+
+  let y = ty + 46;
+  ctx.font = '19px Arial, sans-serif';
+  data.items.forEach((it, idx) => {
+    ctx.strokeRect(c0, y, c3 - c0, rowH);
+    ctx.beginPath();
+    ctx.moveTo(c1, y); ctx.lineTo(c1, y + rowH);
+    ctx.moveTo(c2, y); ctx.lineTo(c2, y + rowH);
+    ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillText(String(idx + 1), (c0 + c1) / 2, y + 29);
+    ctx.textAlign = 'left';
+    ctx.fillText(String(it.awb).slice(0, 34), c1 + 14, y + 29);
+    ctx.fillText(String(it.ket || '-').slice(0, 24), c2 + 14, y + 29);
+    y += rowH;
+  });
+
+  // Vertical header dividers
+  ctx.beginPath();
+  ctx.moveTo(c1, ty); ctx.lineTo(c1, ty + 46);
+  ctx.moveTo(c2, ty); ctx.lineTo(c2, ty + 46);
+  ctx.stroke();
+
+  ctx.textAlign = 'right';
+  ctx.font = 'bold 20px Arial, sans-serif';
+  ctx.fillText(`Total Parcel: ${data.items.length}`, W - pad, y + 36);
+
+  // Signatures
+  const sy = y + 66;
+  const loadImg = (src) => new Promise(resolve => {
+    if (!src) return resolve(null);
+    const im = new Image();
+    im.onload = () => resolve(im);
+    im.onerror = () => resolve(null);
+    im.src = src;
+  });
+  const [picImg, riderImg] = await Promise.all([loadImg(data.picSig), loadImg(data.riderSig)]);
+
+  const cols = [
+    { title: 'PIC Staging', img: picImg, name: data.picName, x0: pad, w: (W - pad * 3) / 2 },
+    { title: 'Rider', img: riderImg, name: data.riderName, x0: pad * 2 + (W - pad * 3) / 2, w: (W - pad * 3) / 2 }
+  ];
+  cols.forEach(c => {
+    ctx.strokeStyle = '#9ca3af';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(c.x0, sy, c.w, 175);
+    ctx.fillStyle = '#111111';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 20px Arial, sans-serif';
+    ctx.fillText(c.title, c.x0 + c.w / 2, sy + 30);
+    if (c.img) {
+      const maxW = c.w - 40, maxH = 86;
+      const ratio = Math.min(maxW / c.img.width, maxH / c.img.height);
+      const dw = c.img.width * ratio, dh = c.img.height * ratio;
+      ctx.drawImage(c.img, c.x0 + (c.w - dw) / 2, sy + 42 + (maxH - dh) / 2, dw, dh);
+    }
+    ctx.strokeStyle = '#6b7280';
+    ctx.beginPath();
+    ctx.moveTo(c.x0 + 30, sy + 134);
+    ctx.lineTo(c.x0 + c.w - 30, sy + 134);
+    ctx.stroke();
+    ctx.font = 'bold 19px Arial, sans-serif';
+    ctx.fillText(c.name ? `( ${c.name} )` : '( ................ )', c.x0 + c.w / 2, sy + 162);
+  });
+
+  return canvas.toDataURL('image/png');
+}
+
+async function exportHandoverPng(shareWa, rec) {
+  const dataUrl = await buildHandoverPng(rec);
+  const fname = (rec ? rec.formNo : (state.currentFormNo || 'FormSerahTerima')) + '.png';
+  if (isNative()) {
+    window.AndroidBridge.savePngAndShare(dataUrl, fname, !!shareWa);
+  } else {
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = fname;
+    a.click();
+    showToast('Gambar diunduh', 'success');
+  }
+}
+
+// --- Barcode Scan & Photo OCR ---
+function triggerScan(target) {
+  if (isNative()) {
+    window.AndroidBridge.startBarcodeScan(target);
+  } else {
+    showToast('Fitur scan kamera aktif di aplikasi Android APK', 'warn');
+  }
+}
+
+window.onNativeBarcodeResult = function(target, value) {
+  const clean = String(value || '').trim();
+  if (!clean) return;
+  if (target === 'top') {
+    document.getElementById('topAwb').value = clean;
+    addTopAwbFromInput(clean);
+  } else {
+    document.getElementById('botAwb').value = clean;
+    const ket = getBotKetValue();
+    if (ket && ket !== 'Lainnya') {
+      confirmBotAwb();
+    } else {
+      showToast(`AWB ${clean} masuk! Pilih KET lalu ✓`, 'success');
+    }
+  }
+};
+
+function openPhotoSource(target) {
+  pendingPhotoTarget = target;
+  openModal('photoSourceModal');
+}
+
+function pickPhoto(mode) {
+  closeModal('photoSourceModal');
+  if (isNative()) {
+    window.AndroidBridge.openPhotoPicker(pendingPhotoTarget, mode);
+  } else {
+    document.getElementById('browserFileInput').click();
+  }
+}
+
+// Crop Canvas Logic
+let cropImg = null;
+let cropRect = { x: 40, y: 80, w: 220, h: 90 };
+let cropDrawMeta = { dx: 0, dy: 0, dw: 300, dh: 300 };
+let dragMode = null;
+let dragStart = { x: 0, y: 0, rx: 0, ry: 0, rw: 0, rh: 0 };
+
+window.onNativePhotoPicked = function(target, dataUrl) {
+  pendingPhotoTarget = target;
+  const img = new Image();
+  img.onload = () => {
+    cropImg = img;
+    document.getElementById('ocrResultWrap').style.display = 'none';
+    document.getElementById('ocrCandidates').innerHTML = '';
+    openModal('cropModal');
+    setTimeout(() => {
+      setupCropCanvas();
+      resetCropBox();
+    }, 80);
+  };
+  img.src = dataUrl;
+};
+
+function setupCropCanvas() {
+  const stage = document.getElementById('cropStage');
+  const cv = document.getElementById('cropCanvas');
+  cv.width = stage.clientWidth;
+  cv.height = stage.clientHeight;
+  const scale = Math.min(cv.width / cropImg.width, cv.height / cropImg.height);
+  const dw = cropImg.width * scale;
+  const dh = cropImg.height * scale;
+  cropDrawMeta = {
+    dx: (cv.width - dw) / 2,
+    dy: (cv.height - dh) / 2,
+    dw, dh, scale
+  };
+}
+
+function resetCropBox() {
+  const cv = document.getElementById('cropCanvas');
+  cropRect = {
+    x: cv.width * 0.12,
+    y: cv.height * 0.34,
+    w: cv.width * 0.76,
+    h: cv.height * 0.28
+  };
+  drawCropCanvas();
+}
+
+function drawCropCanvas() {
+  const cv = document.getElementById('cropCanvas');
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  if (!cropImg) return;
+
+  ctx.drawImage(cropImg, cropDrawMeta.dx, cropDrawMeta.dy, cropDrawMeta.dw, cropDrawMeta.dh);
+  ctx.fillStyle = 'rgba(0,0,0,0.52)';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+  ctx.clip();
+  ctx.drawImage(cropImg, cropDrawMeta.dx, cropDrawMeta.dy, cropDrawMeta.dw, cropDrawMeta.dh);
+  ctx.restore();
+
+  ctx.strokeStyle = '#e096f8';
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+
+  // Corner handles
+  const hs = 14;
+  ctx.fillStyle = '#fff200';
+  [[cropRect.x, cropRect.y], [cropRect.x + cropRect.w, cropRect.y], [cropRect.x, cropRect.y + cropRect.h], [cropRect.x + cropRect.w, cropRect.y + cropRect.h]].forEach(([cx, cy]) => {
+    ctx.beginPath();
+    ctx.arc(cx, cy, hs / 2, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+function bindCropInteractions() {
+  const cv = document.getElementById('cropCanvas');
+  const getP = (e) => {
+    const r = cv.getBoundingClientRect();
+    const t = e.touches && e.touches[0] ? e.touches[0] : e;
+    return { x: t.clientX - r.left, y: t.clientY - r.top };
+  };
+  const near = (px, py, cx, cy) => Math.hypot(px - cx, py - cy) < 22;
+
+  const down = (e) => {
+    e.preventDefault();
+    const p = getP(e);
+    const { x, y, w, h } = cropRect;
+    if (near(p.x, p.y, x, y)) dragMode = 'tl';
+    else if (near(p.x, p.y, x + w, y)) dragMode = 'tr';
+    else if (near(p.x, p.y, x, y + h)) dragMode = 'bl';
+    else if (near(p.x, p.y, x + w, y + h)) dragMode = 'br';
+    else if (p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h) dragMode = 'move';
+    else dragMode = null;
+    dragStart = { x: p.x, y: p.y, rx: x, ry: y, rw: w, rh: h };
+  };
+
+  const move = (e) => {
+    if (!dragMode) return;
+    e.preventDefault();
+    const p = getP(e);
+    const dx = p.x - dragStart.x;
+    const dy = p.y - dragStart.y;
+    const minW = 50, minH = 34;
+    let { rx, ry, rw, rh } = dragStart;
+
+    if (dragMode === 'move') {
+      rx = Math.max(0, Math.min(cv.width - rw, rx + dx));
+      ry = Math.max(0, Math.min(cv.height - rh, ry + dy));
+    } else if (dragMode === 'br') {
+      rw = Math.max(minW, Math.min(cv.width - rx, rw + dx));
+      rh = Math.max(minH, Math.min(cv.height - ry, rh + dy));
+    } else if (dragMode === 'tl') {
+      const nx = Math.max(0, Math.min(rx + rw - minW, rx + dx));
+      const ny = Math.max(0, Math.min(ry + rh - minH, ry + dy));
+      rw += (rx - nx); rh += (ry - ny); rx = nx; ry = ny;
+    } else if (dragMode === 'tr') {
+      const ny = Math.max(0, Math.min(ry + rh - minH, ry + dy));
+      rw = Math.max(minW, Math.min(cv.width - rx, rw + dx));
+      rh += (ry - ny); ry = ny;
+    } else if (dragMode === 'bl') {
+      const nx = Math.max(0, Math.min(rx + rw - minW, rx + dx));
+      rw += (rx - nx); rx = nx;
+      rh = Math.max(minH, Math.min(cv.height - ry, rh + dy));
+    }
+    cropRect = { x: rx, y: ry, w: rw, h: rh };
+    drawCropCanvas();
+  };
+
+  const up = () => { dragMode = null; };
+  cv.addEventListener('pointerdown', (e) => {
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    down(e);
+  });
+  cv.addEventListener('pointermove', move);
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+}
+
+function runCropOcr() {
+  if (!cropImg) return;
+  const srcX = Math.max(0, (cropRect.x - cropDrawMeta.dx) / cropDrawMeta.scale);
+  const srcY = Math.max(0, (cropRect.y - cropDrawMeta.dy) / cropDrawMeta.scale);
+  const srcW = Math.min(cropImg.width - srcX, cropRect.w / cropDrawMeta.scale);
+  const srcH = Math.min(cropImg.height - srcY, cropRect.h / cropDrawMeta.scale);
+
+  if (srcW < 10 || srcH < 10) {
+    showToast('Area crop terlalu kecil', 'warn');
+    return;
+  }
+
+  const out = document.createElement('canvas');
+  const boost = srcW < 600 ? 2 : 1;
+  out.width = Math.round(srcW * boost);
+  out.height = Math.round(srcH * boost);
+  const octx = out.getContext('2d');
+  octx.fillStyle = '#ffffff';
+  octx.fillRect(0, 0, out.width, out.height);
+  octx.drawImage(cropImg, srcX, srcY, srcW, srcH, 0, 0, out.width, out.height);
+
+  // Subtle contrast grayscale boost for sharper thermal label OCR
+  const imgData = octx.getImageData(0, 0, out.width, out.height);
+  const d = imgData.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    const c = Math.max(0, Math.min(255, (g - 128) * 1.35 + 128));
+    d[i] = d[i + 1] = d[i + 2] = c;
+  }
+  octx.putImageData(imgData, 0, 0);
+
+  const croppedDataUrl = out.toDataURL('image/jpeg', 0.92);
+  const btn = document.getElementById('runOcrBtn');
+  btn.disabled = true;
+  btn.textContent = 'Membaca angka...';
+
+  if (isNative()) {
+    window.AndroidBridge.recognizeTextFromBase64(croppedDataUrl, pendingPhotoTarget);
+  } else {
+    btn.disabled = false;
+    btn.textContent = '🔍 Konversi ke Angka';
+    showToast('OCR ML Kit aktif di aplikasi Android APK', 'warn');
+  }
+}
+
+window.onNativeOcrResult = function(target, jsonStr) {
+  const btn = document.getElementById('runOcrBtn');
+  btn.disabled = false;
+  btn.textContent = '🔍 Konversi ke Angka';
+
+  let res;
+  try { res = JSON.parse(jsonStr); } catch (e) {
+    showToast('Respon OCR tidak terbaca', 'error');
+    return;
+  }
+  if (!res.ok) {
+    showToast(res.error || 'OCR gagal', 'error');
+    return;
+  }
+
+  const cands = res.candidates || [];
+  const wrap = document.getElementById('ocrResultWrap');
+  const box = document.getElementById('ocrCandidates');
+  const inp = document.getElementById('ocrEditInput');
+  wrap.style.display = 'block';
+  box.innerHTML = '';
+
+  if (cands.length === 0 && !res.digitsOnly) {
+    inp.value = '';
+    box.innerHTML = '<span style="font-size:12px;color:var(--warn);">Angka tidak terdeteksi. Coba perbesar / rapikan crop.</span>';
+    return;
+  }
+
+  const primary = cands[0] || res.digitsOnly;
+  inp.value = primary;
+  cands.slice(0, 6).forEach(val => {
+    const b = document.createElement('button');
+    b.className = 'cand-chip';
+    b.textContent = val;
+    b.onclick = () => { inp.value = val; };
+    box.appendChild(b);
+  });
+  showToast('Angka berhasil dibaca!', 'success');
+};
+
+function applyOcrValue() {
+  const val = document.getElementById('ocrEditInput').value.replace(/[^0-9A-Za-z-]/g, '').trim();
+  if (!val) {
+    showToast('Angka AWB kosong', 'warn');
+    return;
+  }
+  closeModal('cropModal');
+  window.onNativeBarcodeResult(pendingPhotoTarget, val);
+}
+
+// --- DATA IN Config ---
+function renderDataInConfig() {
+  document.getElementById('cfgJenis1').value = state.settings.jenisData[0] || '';
+  document.getElementById('cfgJenis2').value = state.settings.jenisData[1] || '';
+  renderOptChips('ketAtas', 'cfgKetAtasList');
+  renderOptChips('ketBawah', 'cfgKetBawahList');
+}
+
+function renderOptChips(key, elId) {
+  const el = document.getElementById(elId);
+  el.innerHTML = state.settings[key].map((val, idx) => `
+    <span class="opt-chip">
+      ${esc(val)}
+      ${val.toLowerCase() === 'lainnya' ? '' : `<button onclick="removeOption('${key}', ${idx})">×</button>`}
+    </span>
+  `).join('');
+}
+
+function addOption(key, inputId) {
+  const inp = document.getElementById(inputId);
+  const val = inp.value.trim();
+  if (!val) return;
+  if (state.settings[key].some(x => x.toLowerCase() === val.toLowerCase())) {
+    showToast('Pilihan sudah ada', 'warn');
+    return;
+  }
+  // Keep Lainnya at the end
+  const filtered = state.settings[key].filter(x => x.toLowerCase() !== 'lainnya');
+  filtered.push(val, 'Lainnya');
+  state.settings[key] = filtered;
+  inp.value = '';
+  renderDataInConfig();
+}
+
+function removeOption(key, idx) {
+  state.settings[key].splice(idx, 1);
+  renderDataInConfig();
+}
+
+async function saveDataInSettings() {
+  const j1 = document.getElementById('cfgJenis1').value.trim();
+  const j2 = document.getElementById('cfgJenis2').value.trim();
+  if (!j1 || !j2) {
+    showToast('Isi kedua pilihan JENIS DATA', 'warn');
+    return;
+  }
+  state.settings.jenisData = [j1, j2];
+  state.settings.ketAtas = ensureLainnya(state.settings.ketAtas);
+  state.settings.ketBawah = ensureLainnya(state.settings.ketBawah);
+  persistState();
+  renderDropdowns();
+
+  if (state.scriptUrl) {
+    const res = await httpPost(state.scriptUrl, { action: 'saveSettings', settings: state.settings });
+    if (res.ok) showToast('✓ DATA IN tersimpan & sinkron online!', 'success');
+    else showToast('Disimpan lokal (online belum terhubung)', 'warn');
+  } else {
+    showToast('✓ DATA IN disimpan di perangkat', 'success');
+  }
+}
+
+// --- HISTORY ---
+function setHistFilter(btn) {
+  document.querySelectorAll('.fpill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  histFilter = btn.dataset.filter;
+  renderHistory();
+}
+
+function renderHistory() {
+  const q = (document.getElementById('histSearch').value || '').trim().toLowerCase();
+  const qBanner = document.getElementById('queueBanner');
+  if (state.syncQueue.length > 0) {
+    qBanner.style.display = 'block';
+    document.getElementById('queueBannerText').textContent = `Antrean belum tersinkron: ${state.syncQueue.length}`;
+  } else {
+    qBanner.style.display = 'none';
+  }
+
+  const combined = [];
+  if (histFilter === 'all' || histFilter === 'parcel') {
+    state.historyParcel.forEach(p => combined.push({ kind: 'parcel', ts: p.timestamp || '', data: p }));
+  }
+  if (histFilter === 'all' || histFilter === 'st') {
+    state.historyST.forEach(s => combined.push({ kind: 'st', ts: s.timestamp || '', data: s }));
+  }
+  combined.sort((a, b) => b.ts.localeCompare(a.ts));
+
+  const filtered = combined.filter(entry => {
+    if (!q) return true;
+    const blob = JSON.stringify(entry.data).toLowerCase();
+    return blob.includes(q);
+  });
+
+  const listEl = document.getElementById('historyList');
+  if (filtered.length === 0) {
+    listEl.innerHTML = '<div class="data-box-empty">Belum ada riwayat tersimpan.</div>';
+    return;
+  }
+
+  listEl.innerHTML = filtered.slice(0, 120).map((entry, idx) => {
+    if (entry.kind === 'parcel') {
+      const p = entry.data;
+      const synced = p.syncStatus !== 'pending';
+      return `
+        <div class="hist-item">
+          <div class="hist-top">
+            <span class="badge-type">DATA PARCEL</span>
+            <span class="badge-sync ${synced ? '' : 'queue'}">${synced ? '✓ Tersinkron' : '⏳ Antrean'}</span>
+          </div>
+          <div class="hist-body">
+            <b>${esc(p.awb)}</b> — ${esc(p.jenisData)}<br/>
+            KET: ${esc(p.ketManual ? p.ket + ': ' + p.ketManual : p.ket)}<br/>
+            <span style="color:var(--muted);font-size:10.5px;">${esc(p.timestamp)}</span>
+          </div>
+        </div>
+      `;
+    } else {
+      const s = entry.data;
+      const synced = s.syncStatus !== 'pending';
+      const stIdx = state.historyST.indexOf(s);
+      return `
+        <div class="hist-item">
+          <div class="hist-top">
+            <span class="badge-type st">SERAH TERIMA</span>
+            <span class="badge-sync ${synced ? '' : 'queue'}">${synced ? '✓ Tersinkron' : '⏳ Antrean'}</span>
+          </div>
+          <div class="hist-body">
+            <b>${esc(s.formNo)}</b> (${s.total || (s.items ? s.items.length : 0)} parcel)<br/>
+            PIC: <b>${esc(s.picName || '-')}</b> • Rider: <b>${esc(s.riderName || '-')}</b><br/>
+            <span style="color:var(--muted);font-size:10.5px;">${esc(s.timestamp)}</span>
+          </div>
+          <div style="display:flex; gap:6px; margin-top:7px;">
+            <button class="btn-sm outline" style="padding:5px 9px;font-size:11px;" onclick="previewHistoryST(${stIdx})">Lihat Form</button>
+            <button class="btn-sm" style="padding:5px 9px;font-size:11px;background:#16a34a;" onclick="exportHistoryST(${stIdx}, true)">Kirim WA</button>
+          </div>
+        </div>
+      `;
+    }
+  }).join('');
+}
+
+function previewHistoryST(idx) {
+  const s = state.historyST[idx];
+  if (!s) return;
+  state.currentFormNo = s.formNo;
+  state.currentFormTime = s.timestamp;
+  state.botBatch = (s.items || []).slice();
+  state.pic = { name: s.picName || '', sig: s.picSig || '' };
+  state.rider = { name: s.riderName || '', sig: s.riderSig || '' };
+  renderBotBox();
+  updateSigPills();
+  renderBottomPreview();
+  document.getElementById('outputActions').style.display = 'flex';
+  closeModal('menuModal');
+  document.getElementById('outputFrame').scrollIntoView({ behavior: 'smooth' });
+}
+
+function exportHistoryST(idx, wa) {
+  const s = state.historyST[idx];
+  if (!s) return;
+  exportHandoverPng(wa, s);
+}
+
+// --- HTTP & Online Sync ---
+window.onNativeHttpResult = function(cbId, ok, status, body) {
+  const cb = httpCallbacks[cbId];
+  if (!cb) return;
+  delete httpCallbacks[cbId];
+  cb({ ok, status, body });
+};
+
+function httpPost(url, jsonObj) {
+  return new Promise(resolve => {
+    if (!url) return resolve({ ok: false, error: 'URL Apps Script belum diisi' });
+    if (isNative()) {
+      const cbId = 'cb_' + (httpSeq++);
+      httpCallbacks[cbId] = (res) => {
+        if (!res.ok) return resolve({ ok: false, error: res.body || 'HTTP error' });
+        try {
+          const parsed = JSON.parse(res.body);
+          resolve(parsed);
+        } catch (e) {
+          resolve({ ok: false, error: 'Respon bukan JSON: ' + String(res.body).slice(0, 120) });
+        }
+      };
+      window.AndroidBridge.httpPostJson(cbId, url, JSON.stringify(jsonObj));
+    } else {
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(jsonObj)
+      }).then(r => r.text()).then(t => {
+        try { resolve(JSON.parse(t)); } catch (e) { resolve({ ok: false, error: t.slice(0, 120) }); }
+      }).catch(err => resolve({ ok: false, error: String(err) }));
+    }
+  });
+}
+
+function httpGet(url) {
+  return new Promise(resolve => {
+    if (!url) return resolve({ ok: false, error: 'URL Apps Script belum diisi' });
+    if (isNative()) {
+      const cbId = 'cb_' + (httpSeq++);
+      httpCallbacks[cbId] = (res) => {
+        if (!res.ok) return resolve({ ok: false, error: res.body || 'HTTP error' });
+        try {
+          resolve(JSON.parse(res.body));
+        } catch (e) {
+          resolve({ ok: false, error: 'Respon bukan JSON: ' + String(res.body).slice(0, 120) });
+        }
+      };
+      window.AndroidBridge.httpGet(cbId, url);
+    } else {
+      fetch(url).then(r => r.json()).then(resolve).catch(err => resolve({ ok: false, error: String(err) }));
+    }
+  });
+}
+
+function isOnlineNow() {
+  return isNative() ? !!window.AndroidBridge.isOnline() : navigator.onLine;
+}
+
+async function sendToSheetOrQueue(job) {
+  if (!state.scriptUrl || !isOnlineNow()) {
+    state.syncQueue.push(job);
+    persistState();
+    return { synced: false, queued: true };
+  }
+  const res = await httpPost(state.scriptUrl, job.payload);
+  if (res && res.ok) {
+    return { synced: true, queued: false };
+  }
+  state.syncQueue.push(job);
+  persistState();
+  return { synced: false, queued: true, error: res.error };
+}
+
+function markJobSynced(jobId) {
+  state.historyParcel.forEach(p => { if (p.jobId === jobId) p.syncStatus = 'synced'; });
+  state.historyST.forEach(s => { if (s.jobId === jobId) s.syncStatus = 'synced'; });
+  persistState();
+}
+
+async function flushQueue() {
+  if (isFlushing || state.syncQueue.length === 0 || !state.scriptUrl || !isOnlineNow()) return;
+  isFlushing = true;
+  const remaining = [];
+  let syncedCount = 0;
+  for (const job of state.syncQueue) {
+    const res = await httpPost(state.scriptUrl, job.payload);
+    if (res && res.ok) {
+      markJobSynced(job.jobId);
+      syncedCount++;
+    } else {
+      remaining.push(job);
+    }
+  }
+  state.syncQueue = remaining;
+  persistState();
+  isFlushing = false;
+  updateSyncPill();
+  if (syncedCount > 0) {
+    showToast(`✓ ${syncedCount} antrean tersinkron ke Spreadsheet`, 'success');
+    renderHistory();
+  }
+}
+
+async function pullFromSpreadsheet() {
+  if (!state.scriptUrl) {
+    showToast('Atur URL Web App Apps Script di SETTING dulu', 'warn');
+    return;
+  }
+  if (!isOnlineNow()) {
+    showToast('Perangkat sedang offline', 'error');
+    return;
+  }
+  showToast('Menarik data dari Spreadsheet...');
+  const sep = state.scriptUrl.includes('?') ? '&' : '?';
+  const res = await httpGet(state.scriptUrl + sep + 'action=getAll');
+  if (!res || !res.ok) {
+    showToast('Gagal tarik data: ' + (res.error || 'cek URL'), 'error');
+    return;
+  }
+  if (res.settings && res.settings.jenisData) {
+    state.settings = res.settings;
+    renderDropdowns();
+  }
+  if (Array.isArray(res.parcels)) {
+    const unsynced = state.historyParcel.filter(p => p.syncStatus === 'pending');
+    state.historyParcel = unsynced.concat(res.parcels.map(p => ({ ...p, syncStatus: 'synced' })));
+  }
+  if (Array.isArray(res.serahTerima)) {
+    const unsyncedST = state.historyST.filter(s => s.syncStatus === 'pending');
+    state.historyST = unsyncedST.concat(res.serahTerima.map(s => ({ ...s, syncStatus: 'synced' })));
+  }
+  persistState();
+  renderHistory();
+  updateSyncPill();
+  showToast('✓ Sinkronisasi Spreadsheet berhasil!', 'success');
+}
+
+function saveScriptUrl() {
+  const val = document.getElementById('cfgScriptUrl').value.trim();
+  if (val && !val.startsWith('https://script.google.com/')) {
+    showToast('URL harus berawal https://script.google.com/...', 'warn');
+    return;
+  }
+  state.scriptUrl = val;
+  persistState();
+  updateSyncPill();
+  showToast('URL Apps Script disimpan', 'success');
+}
+
+async function testSheetConnection() {
+  const url = document.getElementById('cfgScriptUrl').value.trim();
+  const msg = document.getElementById('connTestMsg');
+  if (!url) {
+    msg.style.color = 'var(--warn)';
+    msg.textContent = 'Tempel URL Web App Apps Script (.../exec) terlebih dahulu.';
+    return;
+  }
+  state.scriptUrl = url;
+  persistState();
+  msg.style.color = 'var(--muted)';
+  msg.textContent = 'Menghubungi Google Spreadsheet...';
+  const sep = url.includes('?') ? '&' : '?';
+  const res = await httpGet(url + sep + 'action=ping');
+  if (res && res.ok) {
+    msg.style.color = 'var(--success)';
+    msg.textContent = `✓ Terhubung ke "${res.spreadsheetName}" • Data Parcel: ${res.parcelCount} | Serah Terima: ${res.serahTerimaCount}`;
+    updateSyncPill();
+    flushQueue();
+  } else {
+    msg.style.color = 'var(--danger)';
+    msg.textContent = '✕ Gagal: ' + (res.error || 'Periksa URL & akses Deploy Anyone');
+  }
+}
+
+function updateSyncPill() {
+  const dot = document.getElementById('syncDot');
+  const txt = document.getElementById('syncText');
+  const online = isOnlineNow();
+
+  if (!state.scriptUrl) {
+    dot.className = 'sync-dot pending';
+    txt.textContent = 'Setup URL Sheet di Menu → SETTING';
+    return;
+  }
+  if (!online) {
+    dot.className = 'sync-dot offline';
+    txt.textContent = state.syncQueue.length > 0
+      ? `OFFLINE • Antrean: ${state.syncQueue.length}`
+      : 'OFFLINE • Mode Lokal';
+    return;
+  }
+  if (state.syncQueue.length > 0) {
+    dot.className = 'sync-dot pending';
+    txt.textContent = `ONLINE • Antrean: ${state.syncQueue.length} (ketuk)`;
+    return;
+  }
+  dot.className = 'sync-dot online';
+  txt.textContent = 'ONLINE • Sinkron Google Sheets';
+}
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+window.onNativeReady = function() {
+  updateSyncPill();
+  if (state.scriptUrl && isOnlineNow()) {
+    flushQueue();
+  }
+};
+
+// --- Init Events ---
+document.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  setTheme(state.theme);
+  renderDropdowns();
+  renderTopBox();
+  renderBotBox();
+  updateSigPills();
+  renderBottomPreview();
+  initTtdCanvas();
+  bindCropInteractions();
+
+  document.getElementById('cfgScriptUrl').value = state.scriptUrl;
+  document.getElementById('codePreviewBox').textContent = APPS_SCRIPT_CODE;
+  updateSyncPill();
+
+  document.getElementById('openMenuBtn').addEventListener('click', () => {
+    renderDataInConfig();
+    renderHistory();
+    openModal('menuModal');
+  });
+
+  document.getElementById('syncPill').addEventListener('click', () => {
+    if (!state.scriptUrl) {
+      openModal('menuModal');
+      switchTab(document.querySelector('[data-tab=tabSetting]'));
+    } else if (state.syncQueue.length > 0) {
+      flushQueue();
+    } else {
+      pullFromSpreadsheet();
+    }
+  });
+
+  document.getElementById('topKet1').addEventListener('change', syncTopKet2State);
+  document.getElementById('topAwb').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); addTopAwbFromInput(); }
+  });
+  document.getElementById('topKet2').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); addTopAwbFromInput(); }
+  });
+  document.getElementById('btnInpute').addEventListener('click', submitTopInpute);
+
+  document.getElementById('botKet').addEventListener('change', () => {
+    const val = document.getElementById('botKet').value;
+    const otherInp = document.getElementById('botKetOther');
+    if (val.toLowerCase() === 'lainnya') {
+      otherInp.style.display = 'block';
+      otherInp.focus();
+    } else {
+      otherInp.style.display = 'none';
+      otherInp.value = '';
+      if (document.getElementById('botAwb').value.trim() && val) {
+        confirmBotAwb();
+      }
+    }
+  });
+  document.getElementById('botKetOther').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); confirmBotAwb(); }
+  });
+  document.getElementById('botAwb').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); confirmBotAwb(); }
+  });
+
+  document.getElementById('btnBuat').addEventListener('click', onClickBuat);
+  document.getElementById('sigNameInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); confirmSigName(); }
+  });
+
+  document.getElementById('browserFileInput').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => window.onNativePhotoPicked(pendingPhotoTarget, reader.result);
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  });
+
+  window.addEventListener('online', () => {
+    updateSyncPill();
+    flushQueue();
+  });
+  window.addEventListener('offline', updateSyncPill);
+  window.addEventListener('resize', () => {
+    if (!ttdHasInk) {
+      resizeTtdCanvas();
+      configureTtdCtx();
+    }
+  });
+});
+</script>
+</body>
+</html>
